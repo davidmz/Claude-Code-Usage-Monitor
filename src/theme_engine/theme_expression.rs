@@ -500,6 +500,7 @@ pub(super) fn format_usage_line(base: &str, context: &DataContext) -> Option<Str
                 | "grok"
                 | "copilot"
                 | "mistral"
+                | "devin"
         ))
         || (dynamic.is_none()
             && !matches!(

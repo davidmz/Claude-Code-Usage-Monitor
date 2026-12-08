@@ -115,6 +115,10 @@ impl LanguageId {
                 strings.mistral_token_expired_title,
                 strings.mistral_token_expired_body,
             ),
+            ProviderId::Devin => (
+                strings.devin_token_expired_title,
+                strings.devin_token_expired_body,
+            ),
         }
     }
 
@@ -165,6 +169,7 @@ pub struct Strings {
     pub grok_model: &'static str,
     pub copilot_model: &'static str,
     pub mistral_model: &'static str,
+    pub devin_model: &'static str,
     pub settings: &'static str,
     pub start_with_windows: &'static str,
     pub language: &'static str,
@@ -206,6 +211,8 @@ pub struct Strings {
     pub copilot_token_expired_body: &'static str,
     pub mistral_token_expired_title: &'static str,
     pub mistral_token_expired_body: &'static str,
+    pub devin_token_expired_title: &'static str,
+    pub devin_token_expired_body: &'static str,
     pub codex_window_title: &'static str,
     pub antigravity_window_title: &'static str,
     pub opencode_window_title: &'static str,
@@ -213,6 +220,7 @@ pub struct Strings {
     pub grok_window_title: &'static str,
     pub copilot_window_title: &'static str,
     pub mistral_window_title: &'static str,
+    pub devin_window_title: &'static str,
 }
 
 pub fn resolve_language(language_override: Option<LanguageId>) -> LanguageId {

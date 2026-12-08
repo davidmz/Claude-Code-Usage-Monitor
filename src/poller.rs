@@ -285,6 +285,7 @@ mod claude_desktop;
 mod codex;
 mod copilot;
 mod cursor;
+mod devin;
 mod grok;
 mod mistral;
 mod opencode;
@@ -299,7 +300,7 @@ struct ProviderPoller {
     credential_watch: fn(bool) -> CredentialWatchSnapshot,
 }
 
-const PROVIDER_POLLERS: [ProviderPoller; 8] = [
+const PROVIDER_POLLERS: [ProviderPoller; 9] = [
     ProviderPoller {
         id: ProviderId::Claude,
         poll: claude::poll_claude_code,
@@ -339,6 +340,11 @@ const PROVIDER_POLLERS: [ProviderPoller; 8] = [
         id: ProviderId::Mistral,
         poll: mistral::poll_mistral,
         credential_watch: mistral::credential_watch_snapshot,
+    },
+    ProviderPoller {
+        id: ProviderId::Devin,
+        poll: devin::poll_devin,
+        credential_watch: devin::credential_watch_snapshot,
     },
 ];
 
@@ -603,6 +609,7 @@ fn usage_from_fixture(provider: ProviderId, body: &str) -> Option<UsageData> {
         ProviderId::Grok => grok::usage_from_fixture(body),
         ProviderId::Copilot => copilot::usage_from_fixture(body),
         ProviderId::Mistral => mistral::usage_from_fixture(body),
+        ProviderId::Devin => devin::usage_from_fixture(body),
     }
 }
 

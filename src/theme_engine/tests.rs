@@ -1159,11 +1159,11 @@ fn starter_theme_round_trips_and_validates() {
         })
         .collect::<Vec<_>>();
     // Each Classic progress layer carries its light-mode colours, so the
-    // 1.4.9 palette follows the taskbar mode from one layer: five providers
+    // 1.4.9 palette follows the taskbar mode from one layer: six providers
     // over two windows, plus Grok, Copilot and Mistral, which fill only the
     // long-window row, plus a credit overlay on that row for the three
     // providers that report credits, plus the eight-segment Fable layer.
-    assert_eq!(segments, [vec![10; 5 * 2 + 3 + 3], vec![8; 1]].concat());
+    assert_eq!(segments, [vec![10; 6 * 2 + 3 + 3], vec![8; 1]].concat());
     assert!(theme.surfaces[0]
         .children
         .iter()
@@ -2367,8 +2367,13 @@ fn starter_adapts_width_segments_and_collapsed_provider_rows() {
             10,
         ),
         (
+            ThemeRuntime::from_providers(ProviderSet::from_enabled([ProviderId::Devin])),
+            217,
+            10,
+        ),
+        (
             ThemeRuntime::from_providers(ProviderSet::from_enabled(ProviderId::ALL)),
-            815,
+            905,
             2,
         ),
     ] {
@@ -2444,7 +2449,7 @@ fn starter_has_a_taskbar_widget_and_provider_tray_icons() {
         theme.surfaces[0].placement.reference.region,
         ReferenceRegion::SystemTray
     );
-    assert_eq!(theme.surfaces.len(), 9);
+    assert_eq!(theme.surfaces.len(), 10);
     assert!(theme.surfaces[1..]
         .iter()
         .all(|surface| surface.placement.nest == SurfaceNest::TrayIcon));

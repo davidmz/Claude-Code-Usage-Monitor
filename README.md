@@ -3,7 +3,7 @@
 ![Windows](https://img.shields.io/badge/platform-Windows-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A lightweight, open-source Windows taskbar widget for monitoring Claude Code usage limits and reset times. It can also display usage for Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, and Mistral Vibe.
+A lightweight, open-source Windows taskbar widget for monitoring Claude Code usage limits and reset times. It can also display usage for Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, Mistral Vibe, and Devin.
 
 See the [user guide](USER_GUIDE.md) for theme customisation and everyday settings,
 or the [changelog](CHANGELOG.md) for version history and notable changes.
@@ -14,7 +14,7 @@ or the [changelog](CHANGELOG.md) for version history and notable changes.
 
 - Displays current usage and time remaining until each limit resets
 - Counts usage up from zero or down from the full allowance, whichever you prefer
-- Supports Claude Code, Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, and Mistral Vibe
+- Supports Claude Code, Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, Mistral Vibe, and Devin
 - Supports multiple accounts for Claude Code and Codex
 - Lives in the Windows taskbar with quick controls in the system tray
 - Supports multiple monitors and Windows startup
@@ -78,6 +78,7 @@ In the default theme, left-click a provider tray icon to show or hide the widget
 | Grok Build | Run `grok login` in the Grok Build CLI, then enable Grok in **Providers**. The signed-in session is detected automatically. |
 | GitHub Copilot | Sign in with the Copilot CLI (`copilot`, then `/login`) or the GitHub CLI (`gh auth login`), then enable Copilot in **Providers**. The stored login is detected automatically. |
 | Mistral Vibe | Run `vibe` and sign in when it asks, then enable Mistral in **Providers**. The stored key is detected automatically. |
+| Devin | Sign in to Devin Desktop or run `devin auth login` in the Devin CLI, then enable Devin in **Providers**. The stored login is detected automatically. |
 
 For OpenCode Go, set `OPENCODE_GO_WORKSPACE_ID` and `OPENCODE_GO_AUTH_COOKIE`, or create `%APPDATA%\opencode-go\config.json`:
 
@@ -97,6 +98,8 @@ Grok Build usage comes from the session the CLI stores in `%USERPROFILE%\.grok\a
 GitHub Copilot usage comes from `api.github.com/copilot_internal/user`, the endpoint Copilot's own editors and CLI read. The monitor uses the first GitHub login that endpoint accepts, in this order: the `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN` environment variable, the Copilot CLI login, then the GitHub CLI login, both read from Windows Credential Manager. Copilot spends one premium-request pool per calendar month, so the monitor shows it on the long-window row and leaves the short-window row empty. Metered chat and completion allowances, as on Copilot Free, are available to themes through `copilot.limits.chat` and `copilot.limits.completions`.
 
 Mistral Vibe usage comes from `api.mistral.ai/v1/billing/budget`, the endpoint the Vibe CLI reads for its own usage display. The monitor uses the first key that endpoint accepts, in this order: the `MISTRAL_API_KEY` environment variable, the `.env` file Vibe writes in `%USERPROFILE%\.vibe` (or `VIBE_HOME`), then the key Vibe stores in Windows Credential Manager. The Vibe allowance is one pool per billing month, so the monitor shows it on the long-window row and leaves the short-window row empty. If the key's workspace role cannot read billing, Mistral refuses the request and the monitor shows that error; `--diagnose` logs which key was tried.
+
+Devin usage comes from `server.codeium.com/exa.seat_management_pb.SeatManagementService/GetUserStatus`, the Connect-RPC endpoint that Devin CLI and Devin Desktop query for subscription quotas. The monitor uses the first login that endpoint accepts, in this order: the `WINDSURF_API_KEY` environment variable, Devin CLI's `%APPDATA%\devin\credentials.toml`, then the `windsurfAuthStatus` entry stored in Devin Desktop's (`%APPDATA%\devin`), Devin - Next's, or Windsurf's `User\globalStorage\state.vscdb`. Plans with a daily and weekly allowance (such as Devin Pro) display both rows, while weekly-only plans (such as Devin Max) show the weekly row and leave the short-window row empty.
 
 ## Data and privacy
 

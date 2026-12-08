@@ -17,6 +17,7 @@ pub enum ProviderId {
     Grok = 5,
     Copilot = 6,
     Mistral = 7,
+    Devin = 8,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -81,7 +82,7 @@ impl CredentialSource {
     }
 }
 
-pub const PROVIDER_DESCRIPTORS: [ProviderDescriptor; 8] = [
+pub const PROVIDER_DESCRIPTORS: [ProviderDescriptor; 9] = [
     ProviderDescriptor {
         id: ProviderId::Claude,
         key: "claude",
@@ -196,10 +197,32 @@ pub const PROVIDER_DESCRIPTORS: [ProviderDescriptor; 8] = [
             CredentialSource::CredentialManager("Mistral Vibe login (ai.mistral.vibe)"),
         ],
     },
+    ProviderDescriptor {
+        id: ProviderId::Devin,
+        key: "devin",
+        cache_key: "devin",
+        display_name: "Devin",
+        settings_description: "Collect usage from Devin",
+        native_menu_command_id: 68,
+        default_enabled: false,
+        credentials: &[
+            CredentialSource::ToolEnvironment("WINDSURF_API_KEY"),
+            CredentialSource::SignInFile("%APPDATA%/devin/credentials.toml (Devin CLI)"),
+            CredentialSource::SignInFile(
+                "%APPDATA%/devin/User/globalStorage/state.vscdb (Devin Desktop)",
+            ),
+            CredentialSource::SignInFile(
+                "%APPDATA%/Devin - Next/User/globalStorage/state.vscdb (Devin - Next)",
+            ),
+            CredentialSource::SignInFile(
+                "%APPDATA%/Windsurf/User/globalStorage/state.vscdb (Windsurf)",
+            ),
+        ],
+    },
 ];
 
 impl ProviderId {
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
         Self::Claude,
         Self::Codex,
         Self::Antigravity,
@@ -208,6 +231,7 @@ impl ProviderId {
         Self::Grok,
         Self::Copilot,
         Self::Mistral,
+        Self::Devin,
     ];
 
     pub const fn descriptor(self) -> &'static ProviderDescriptor {

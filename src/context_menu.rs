@@ -317,6 +317,7 @@ pub fn rendered_label(
         "Grok" => language.text("Grok"),
         "Copilot" => language.text("Copilot"),
         "Mistral" => language.text("Mistral"),
+        "Devin" => language.text("Devin"),
         "Open Dashboard" => language.text("Open Dashboard"),
         "Every minute" => language.text("Every minute"),
         "Every 5 minutes" => language.text("Every 5 minutes"),
@@ -430,6 +431,13 @@ pub fn classic_context_menu() -> ContextMenuDocument {
                 "Mistral",
                 Action::ToggleProvider {
                     provider: Provider::Mistral,
+                },
+            ),
+            ContextMenuItem::action(
+                "provider-devin",
+                "Devin",
+                Action::ToggleProvider {
+                    provider: Provider::Devin,
                 },
             ),
         ],
@@ -741,6 +749,9 @@ mod tests {
         assert!(serde_json::to_string(&menu)
             .unwrap()
             .contains("provider-mistral"));
+        assert!(serde_json::to_string(&menu)
+            .unwrap()
+            .contains("provider-devin"));
         assert!(menu.items.iter().any(|item| {
             item.id == "toggle-widget"
                 && matches!(

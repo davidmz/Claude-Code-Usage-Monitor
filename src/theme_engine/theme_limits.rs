@@ -119,6 +119,7 @@ impl DataContext {
                     | "grok"
                     | "copilot"
                     | "mistral"
+                    | "devin"
                     | "active"
             ) {
                 return None;
